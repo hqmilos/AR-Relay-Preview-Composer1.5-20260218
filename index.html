@@ -163,7 +163,7 @@
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 4rem;
       align-items: center;
     }
@@ -180,6 +180,9 @@
       border-radius: 9999px;
       margin-bottom: 1.25rem;
     }
+    .hero-content {
+      min-width: 0;
+    }
     .hero-content h1 {
       font-size: clamp(2.5rem, 5vw, 3.75rem);
       font-weight: 700;
@@ -187,6 +190,7 @@
       letter-spacing: -0.03em;
       color: var(--slate-900);
       margin-bottom: 1.5rem;
+      padding-right: 3rem;
     }
     .hero-content h1 .highlight {
       color: var(--accent);
@@ -237,6 +241,7 @@
     /* Hero visual - mock dashboard */
     .hero-visual {
       position: relative;
+      min-width: 0;
     }
     .hero-visual-inner {
       background: var(--white);
@@ -245,6 +250,8 @@
       padding: 1.5rem;
       border: 1px solid rgba(15, 23, 42, 0.06);
       overflow: hidden;
+      width: 100%;
+      max-width: 100%;
     }
     .mock-header {
       display: flex;
@@ -294,7 +301,7 @@
     }
     .mock-heatmap {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       margin-top: 1rem;
     }
@@ -522,7 +529,7 @@
       .hero-eyebrow { margin-left: auto; margin-right: auto; }
       .hero-cta { justify-content: center; }
       .trust-line { justify-content: center; }
-      .hero-visual { order: -1; max-width: 420px; margin: 0 auto; }
+      .hero-visual { order: -1; max-width: 420px; margin: 0 auto; transform: none; }
       .how-steps { grid-template-columns: 1fr; }
       .features-grid { grid-template-columns: 1fr; }
       .personas { grid-template-columns: 1fr; }
@@ -565,7 +572,7 @@
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-eyebrow">Built for cannabis A/R teams</div>
-        <h1>See your receivables <span class="highlight">clearly in 30 seconds</span></h1>
+        <h1>See your cannabis receivables <span class="highlight">clearly in 30 seconds</span></h1>
         <p class="subhead">Upload your aging report and get instant, actionable dashboards. Zero config, zero learning curve.</p>
         <div class="hero-cta">
           <a href="#try" class="btn btn-primary">Try AR Relay Free →</a>
@@ -618,6 +625,7 @@
             <div class="mock-heatmap-cell green"></div>
             <div class="mock-heatmap-cell green"></div>
             <div class="mock-heatmap-cell red"></div>
+            <div class="mock-heatmap-cell green"></div>
           </div>
         </div>
       </div>
